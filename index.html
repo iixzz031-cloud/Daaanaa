@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منظّم المذاكرة الذكي</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--ink:#24324a;--muted:#718096;--bg:#f4f7fb;--card:#fff;--primary:#6478d3;--soft:#edf0ff;--line:#e7ebf3;--green:#48a88a;--shadow:0 12px 32px rgba(45,61,100,.08)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#e8edff 0,transparent 28%),var(--bg);font-family:'Cairo',sans-serif;color:var(--ink)}
+.wrap{max-width:1120px;margin:auto;padding:28px 18px 55px}.hero{background:linear-gradient(120deg,#596fc7,#8495e7);color:white;border-radius:26px;padding:28px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;font-size:170px;opacity:.12;left:35px;top:-65px}.hero h1{margin:0;font-size:clamp(25px,4vw,36px)}.hero p{margin:8px 0 0;color:#eef0ff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:4px}.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.panel h2{font-size:19px;margin:0 0 14px}.field{margin-bottom:12px}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}input,select{font:inherit;width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcff;color:var(--ink);outline:none}input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px #6478d31c}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{font:inherit;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:700;transition:.2s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--primary);color:white}.light{background:var(--soft);color:#5265bd}.green{background:#e8f7f1;color:#28876a}.danger{background:#fff0f0;color:#c45c66}.actions{display:flex;gap:8px;flex-wrap:wrap}.progress{height:10px;background:#edf0f6;border-radius:20px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#6579d3,#55b69b);border-radius:20px;transition:.3s}.task{border:1px solid var(--line);border-radius:15px;padding:12px;margin:9px 0;display:flex;align-items:center;gap:10px}.task.done{background:#f5fbf8;opacity:.75}.task.done .taskname{text-decoration:line-through;color:var(--muted)}.task input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}.taskinfo{flex:1;min-width:0}.taskname{font-weight:700}.meta{font-size:12px;color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:25px 8px}.timer{text-align:center;background:linear-gradient(145deg,#f0f2ff,#f6fbff);border-radius:17px;padding:18px}.clock{font-size:48px;font-weight:800;letter-spacing:2px;color:#596fc7;direction:ltr}.timer p{color:var(--muted);margin:0 0 10px}.dayhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.dayhead select{max-width:170px}.subject-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.chip{font-size:12px;padding:5px 10px;border-radius:20px;background:#f0f2ff;color:#5b6fc6}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.hero{padding:23px 20px}.formgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><h1>📚 منظّم المذاكرة الذكي</h1><p>رتّبي مهامك، تابعي إنجازك، وخذي وقتك بذكاء ✨</p></header>
+<section class="stats">
+<div class="stat"><small>إجمالي المهام</small><strong id="total">0</strong></div>
+<div class="stat"><small>المهام المنجزة</small><strong id="completed">0</strong></div>
+<div class="stat"><small>نسبة الإنجاز</small><strong id="percent">0%</strong></div>
+</section>
+<div class="layout">
+<section class="panel">
+<h2>✍️ إضافة مهمة جديدة</h2>
+<div class="field"><label>اسم المهمة</label><input id="taskName" placeholder="مثال: مراجعة قوانين الحركة"></div>
+<div class="formgrid">
+<div class="field"><label>المادة</label><select id="subject"><option>رياضيات</option><option>حاسب</option><option>فيزياء</option><option>كيمياء</option><option>خوارزميات ومنطق</option><option>تجميع الحاسب وتشغيله</option><option>أخرى</option></select></div>
+<div class="field"><label>اليوم</label><select id="day"><option>الأحد</option><option>الإثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option><option>السبت</option></select></div>
+</div>
+<div class="field"><label>مدة المذاكرة بالدقائق</label><input id="duration" type="number" min="5" max="240" step="5" value="45"></div>
+<button class="btn primary" style="width:100%" onclick="addTask()">＋ إضافة إلى الجدول</button>
+<div class="actions" style="margin-top:10px"><button class="btn light" onclick="smartPlan()">✦ اقترح جدولاً ذكياً</button><button class="btn danger" onclick="clearDone()">حذف المنجز</button></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<div class="dayhead"><h2 style="margin:0">🗓️ جدول المهام</h2><select id="filterDay" onchange="render()"><option value="الكل">كل الأيام</option><option>الأحد</option><option>الإثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option><option>السبت</option></select></div>
+<div class="progress"><span id="bar"></span></div><div id="tasks"></div>
+</section>
+<aside>
+<section class="panel">
+<h2>⏳ مؤقّت التركيز</h2>
+<div class="timer"><p>جلسة تركيز — 25 دقيقة</p><div class="clock" id="clock">25:00</div><div class="actions" style="justify-content:center;margin-top:12px"><button class="btn primary" id="timerBtn" onclick="toggleTimer()">ابدئي</button><button class="btn light" onclick="resetTimer()">إعادة</button></div></div>
+</section>
+<section class="panel" style="margin-top:16px">
+<h2>📖 المواد الدراسية</h2><p style="color:var(--muted);font-size:13px;margin-top:-6px">موادك الأساسية لتنظيم أسبوعك</p>
+<div class="subject-list"><span class="chip">رياضيات</span><span class="chip">حاسب</span><span class="chip">فيزياء</span><span class="chip">كيمياء</span><span class="chip">خوارزميات ومنطق</span><span class="chip">تجميع الحاسب وتشغيله</span></div>
+</section>
+<section class="panel" style="margin-top:16px">
+<h2>💡 نصيحة اليوم</h2><p id="tip" style="color:var(--muted);margin:0">ابدئي بالمهمة الأصعب عندما يكون تركيزك في أفضل حالاته، وخذي استراحة قصيرة بين الجلسات.</p>
+</section>
+</aside>
+</div>
+<div class="footer">يحفظ الجدول تلقائياً على هذا الجهاز • بالتوفيق والإنجاز 🌷</div>
+</div>
+<script>
+const KEY='smartStudyTasks_v2';
+let tasks=JSON.parse(localStorage.getItem(KEY)||'[]');
+function save(){localStorage.setItem(KEY,JSON.stringify(tasks));render()}
+function addTask(){let name=document.getElementById('taskName').value.trim(),duration=Number(document.getElementById('duration').value);if(!name){alert('اكتبي اسم المهمة أولاً');return}if(!duration||duration<5||duration>240){alert('اختاري مدة بين 5 و240 دقيقة');return}tasks.push({id:Date.now(),name,subject:document.getElementById('subject').value,day:document.getElementById('day').value,duration,done:false});document.getElementById('taskName').value='';save()}
+function toggleTask(id){let t=tasks.find(x=>x.id===id);if(t)t.done=!t.done;save()}
+function removeTask(id){tasks=tasks.filter(x=>x.id!==id);save()}
+function clearDone(){tasks=tasks.filter(x=>!x.done);save()}
+function smartPlan(){let days=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];let subjects=['رياضيات','فيزياء','حاسب','كيمياء','خوارزميات ومنطق','تجميع الحاسب وتشغيله'];let existing=new Set(tasks.map(t=>t.subject+'-'+t.day));let added=0;for(let i=0;i<6;i++){let day=days[i];let subject=subjects[i];if(!existing.has(subject+'-'+day)){tasks.push({id:Date.now()+i,name:'مراجعة وتطبيق — '+subject,subject,day,duration:40,done:false});added++}}save();alert(added?'تم اقتراح مهام موزعة على أيام الأسبوع، ويمكنك تعديلها أو حذفها.':'جدولك يحتوي بالفعل على المهام المقترحة!')}
+function render(){let done=tasks.filter(t=>t.done).length,total=tasks.length,pct=total?Math.round(done/total*100):0;document.getElementById('total').textContent=total;document.getElementById('completed').textContent=done;document.getElementById('percent').textContent=pct+'%';document.getElementById('bar').style.width=pct+'%';let filter=document.getElementById('filterDay').value;let shown=tasks.filter(t=>filter==='الكل'||t.day===filter).sort((a,b)=>['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'].indexOf(a.day)-['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'].indexOf(b.day));let el=document.getElementById('tasks');el.innerHTML=shown.length?'':'<div class="empty">لا توجد مهام هنا بعد 🌱<br>أضيفي أول مهمة وابدئي!</div>';shown.forEach(t=>{let d=document.createElement('div');d.className='task'+(t.done?' done':'');d.innerHTML=`<input type="checkbox" ${t.done?'checked':''} aria-label="إنجاز المهمة"><div class="taskinfo"><div class="taskname"></div><div class="meta"></div></div><button class="btn danger" style="padding:6px 10px">×</button>`;d.querySelector('.taskname').textContent=t.name;d.querySelector('.meta').textContent=`${t.subject} • ${t.day} • ${t.duration} دقيقة`;d.querySelector('input').onchange=()=>toggleTask(t.id);d.querySelector('button').onclick=()=>removeTask(t.id);el.appendChild(d)})}
+let remaining=25*60,interval=null;
+function showClock(){document.getElementById('clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+function toggleTimer(){let b=document.getElementById('timerBtn');if(interval){clearInterval(interval);interval=null;b.textContent='استئناف'}else{b.textContent='إيقاف مؤقت';interval=setInterval(()=>{remaining--;showClock();if(remaining<=0){clearInterval(interval);interval=null;b.textContent='ابدئي';alert('أحسنتِ! انتهت جلسة التركيز، خذي استراحة قصيرة.');remaining=25*60;showClock()}},1000)}}
+function resetTimer(){clearInterval(interval);interval=null;remaining=25*60;showClock();document.getElementById('timerBtn').textContent='ابدئي'}
+render();showClock();
+</script>
+</body></html>
